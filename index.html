@@ -1,0 +1,310 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kamalak Ko'zmunchoq</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@500;600&display=swap">
+<style>
+/* Layout: suzuvchi pill-menyu, ulkan sarlavhali hero, rangli bento-kataklar, vertikal vaqt chizig'i, qorong'i aloqa paneli */
+:root{
+  --bg:#f5f6fb; --surface:#ffffff; --ink:#14132b; --muted:#5d5c78; --line:#e3e4f0;
+  --d-red:#ff5a66; --d-orange:#ff9a2e; --d-yellow:#ffcf33; --d-green:#2fbf71; --d-blue:#2f8cff; --d-violet:#8b5cf6;
+  --t-red:#ffd6d9; --t-orange:#ffe0bd; --t-yellow:#ffeba3; --t-green:#c8f1d8; --t-blue:#cfe5ff; --t-violet:#e2d7ff;
+  --on-tile:#14132b; --accent:#14132b; --accent-fg:#ffffff;
+  --panel:#14132b; --panel-fg:#f5f3ff; --panel-muted:#aeabd0; --panel-line:#34325a;
+  --font-display:'Unbounded','Arial Rounded MT Bold',system-ui,sans-serif;
+  --font-body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f0e22; --surface:#191836; --ink:#f4f2ff; --muted:#aeabd0; --line:#2d2b52;
+    --t-red:#5a2833; --t-orange:#5a3a1e; --t-yellow:#564a18; --t-green:#1e4a36; --t-blue:#1d3f66; --t-violet:#3d3068;
+    --on-tile:#f4f2ff; --accent:#f4f2ff; --accent-fg:#14132b;
+    --panel:#1f1d42; --panel-fg:#f5f3ff; --panel-muted:#aeabd0; --panel-line:#3a3868; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f0e22; --surface:#191836; --ink:#f4f2ff; --muted:#aeabd0; --line:#2d2b52;
+  --t-red:#5a2833; --t-orange:#5a3a1e; --t-yellow:#564a18; --t-green:#1e4a36; --t-blue:#1d3f66; --t-violet:#3d3068;
+  --on-tile:#f4f2ff; --accent:#f4f2ff; --accent-fg:#14132b;
+  --panel:#1f1d42; --panel-fg:#f5f3ff; --panel-muted:#aeabd0; --panel-line:#3a3868; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;margin:0;overflow-x:hidden}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--d-blue);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:72px}
+.kicker{font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.title{font-size:clamp(1.9rem,5vw,3.2rem);margin-top:10px;max-width:16em}
+
+/* floating nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:19;margin-top:10px}
+.nav .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;padding:8px 8px 8px 18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);font-weight:600;font-size:.95rem;white-space:nowrap}
+.logo svg{width:26px;height:26px;flex:none}
+.links{display:flex;align-items:center;gap:2px}
+.links a{text-decoration:none;font-weight:700;font-size:.9rem;padding:8px 14px;border-radius:99px;color:var(--muted)}
+.links a:hover{color:var(--ink);background:var(--bg)}
+.links a.go{background:var(--accent);color:var(--accent-fg);margin-left:4px}
+.links a.go:hover{background:var(--accent);opacity:.88}
+
+/* hero */
+.hero{padding-block:56px 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.85rem;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 8px}
+.pill i{width:18px;height:18px;border-radius:50%;background:conic-gradient(var(--d-red),var(--d-orange),var(--d-yellow),var(--d-green),var(--d-blue),var(--d-violet),var(--d-red));display:block}
+.hero h1{font-size:clamp(2.5rem,7.4vw,5.2rem);margin-top:20px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--d-red),var(--d-orange) 30%,var(--d-green) 62%,var(--d-blue) 85%,var(--d-violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.15rem;color:var(--muted);max-width:30em;margin-top:22px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:1rem;padding:15px 26px;border-radius:99px;background:var(--accent);color:var(--accent-fg);border:2px solid var(--accent);font-family:var(--font-body);cursor:pointer;transition:transform .15s}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{transform:translateY(-2px)}
+.arcwrap{position:relative}
+.arc{width:100%;height:auto;display:block;overflow:visible}
+.arc .bead{animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
+.facts span{font-weight:700;font-size:.9rem;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 16px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:36px}
+.tile{border-radius:30px;padding:28px;color:var(--on-tile);display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:210px;min-width:0}
+.tile .ic{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;color:#fff}
+.tile .ic svg{width:24px;height:24px}
+.tile h3{font-size:1.35rem;margin-bottom:8px}
+.tile p{opacity:.82;font-size:.98rem;max-width:26em}
+.s3{grid-column:span 3}.s2{grid-column:span 2}
+.t-red{background:var(--t-red)}.t-orange{background:var(--t-orange)}.t-yellow{background:var(--t-yellow)}
+.t-green{background:var(--t-green)}.t-blue{background:var(--t-blue)}.t-violet{background:var(--t-violet)}
+
+/* groups */
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:36px}
+.grp{border-radius:30px;padding:26px;color:var(--on-tile);min-width:0;display:flex;flex-direction:column;gap:12px}
+.grp .num{font-family:var(--font-display);font-weight:600;font-size:clamp(2.4rem,5vw,3.4rem);letter-spacing:-.04em;line-height:1}
+.grp .num small{font-size:.9rem;font-family:var(--font-body);font-weight:800;letter-spacing:0;margin-left:6px}
+.grp h3{font-size:1.15rem}
+.grp p{opacity:.82;font-size:.96rem}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+.line{list-style:none;margin:0;padding:0;position:relative}
+.line::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.line li{display:grid;grid-template-columns:20px 64px 1fr;gap:14px;align-items:baseline;padding-block:11px;position:relative}
+.line li i{width:16px;height:16px;border-radius:50%;display:block;align-self:center;box-shadow:0 0 0 5px var(--bg)}
+.line time{font-family:var(--font-display);font-weight:500;font-size:.95rem;font-variant-numeric:tabular-nums}
+.line span{color:var(--muted)}
+.note{font-size:.9rem;color:var(--muted);margin-top:16px}
+
+/* why */
+.why{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.why span{display:inline-flex;align-items:center;gap:10px;font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:12px 22px 12px 16px}
+.why i{width:12px;height:12px;border-radius:50%;display:block;flex:none}
+
+/* contact */
+.panel{background:var(--panel);color:var(--panel-fg);border-radius:40px;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px)}
+.panel > *{min-width:0}
+.panel .kicker{color:var(--panel-muted)}
+.panel h2{font-size:clamp(1.8rem,4.4vw,2.8rem);margin-top:10px}
+.info{margin-top:28px;display:grid}
+.info div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding-block:13px;border-top:1px solid var(--panel-line)}
+.info b{color:var(--panel-muted);font-size:.85rem;font-weight:700}
+.info span{overflow-wrap:anywhere}
+form{background:var(--surface);color:var(--ink);border-radius:28px;padding:26px}
+form h3{font-size:1.25rem;margin-bottom:16px}
+label{display:block;font-weight:800;font-size:.85rem;margin-bottom:6px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:14px}
+input:focus,select:focus{border-color:var(--d-blue);outline:none}
+.msg{margin-top:14px;font-weight:700;font-size:.95rem}
+
+footer{padding-block:36px 48px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .hero .wrap,.tl,.panel{grid-template-columns:1fr}
+  .arcwrap{max-width:460px}
+  .s3,.s2{grid-column:span 6}
+  .tile{min-height:0}
+  .links a:not(.go){display:none}
+}
+@media (max-width:520px){
+  section{padding-block:52px}
+  .logo span{display:none}
+  .info div{grid-template-columns:1fr;gap:0}
+  .line li{grid-template-columns:20px 54px 1fr;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.arc .bead{animation:none}.btn{transition:none}}
+</style>
+
+<div class="nav">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#top" aria-label="Kamalak Ko'zmunchoq">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="var(--d-blue)"/><circle cx="13" cy="13" r="9" fill="var(--d-yellow)"/><circle cx="13" cy="13" r="6" fill="var(--d-red)"/><circle cx="13" cy="13" r="3" fill="var(--bg)"/></svg>
+        <span>Kamalak Ko'zmunchoq</span>
+      </a>
+      <nav class="links" aria-label="Bo'limlar">
+        <a href="#biz">Biz haqimizda</a>
+        <a href="#guruhlar">Guruhlar</a>
+        <a href="#kun">Kun tartibi</a>
+        <a class="go" href="#aloqa">Qabulga yozilish</a>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill"><i></i>Xususiy maktabgacha ta'lim tashkiloti</span>
+      <h1>Bolalik <em>ranglarga</em> to'la bo'lsin</h1>
+      <p class="lead">Kamalak Ko'zmunchoq bog'chasida har bir bola e'tibor, o'yin va mehr orqali o'sadi. Ota-onalar esa bolasi ishonchli qo'lda ekanini biladi.</p>
+      <div class="cta">
+        <a class="btn" href="#aloqa">Qabulga yozilish</a>
+        <a class="btn ghost" href="#guruhlar">Guruhlarni ko'rish</a>
+      </div>
+      <div class="facts"><span>2–6 yosh</span><span>4 ta yosh guruhi</span><span>Kunlik 3 mahal ovqat</span></div>
+    </div>
+    <div class="arcwrap"><svg class="arc" id="arc" viewBox="0 0 400 230" role="img" aria-label="Munchoqlardan yig'ilgan kamalak"></svg></div>
+  </div>
+</section>
+
+<section id="biz">
+  <div class="wrap">
+    <span class="kicker">Biz haqimizda</span>
+    <h2 class="title">Bola uchun qulay, ota-ona uchun xotirjam muhit</h2>
+    <div class="bento">
+      <article class="tile t-red s3">
+        <div class="ic" style="background:var(--d-red)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2 0 3.7 1.1 5.4 3.1 1.7-2 3.4-3.1 5.4-3.1 3.600 0 5.700 3.700 4.200 7.200C19.500 16.400 12 21 12 21z"/></svg></div>
+        <div><h3>Mehr va e'tibor</h3><p>Har bir bolani ismi bilan taniymiz, uning qiziqishi va odatlarini hisobga olamiz.</p></div>
+      </article>
+      <article class="tile t-yellow s3">
+        <div class="ic" style="background:var(--d-orange)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.500 2.900 6 6.600.9-4.800 4.600 1.200 6.500-5.900-3.200-5.900 3.200 1.200-6.500L2.500 9.400l6.600-.9z"/></svg></div>
+        <div><h3>O'yin orqali ta'lim</h3><p>Harflar, sonlar va tabiat bilan tanishuv mashg'ulotlar va o'yinlar shaklida o'tadi.</p></div>
+      </article>
+      <article class="tile t-green s2">
+        <div class="ic" style="background:var(--d-green)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 3C9 3 4 9 4 15c0 1.500.400 2.800 1 3.800C6.500 15 9.500 12.500 14 11c-3.500 2.200-6 5-7.300 9.200C8 20.700 9.500 21 11 21c6 0 9-5.500 9-18z"/></svg></div>
+        <div><h3>Sog'lom ovqat</h3><p>Ovqat rejasi yoshga mos tuziladi, allergiyalar hisobga olinadi.</p></div>
+      </article>
+      <article class="tile t-blue s2">
+        <div class="ic" style="background:var(--d-blue)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5.500v6c0 4.800 3.300 8.800 8 10.500 4.700-1.700 8-5.700 8-10.500v-6z"/></svg></div>
+        <div><h3>Xavfsiz muhit</h3><p>Tarbiyachilar doimo bolalar yonida, hovli va xonalar nazoratda.</p></div>
+      </article>
+      <article class="tile t-violet s2">
+        <div class="ic" style="background:var(--d-violet)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></div>
+        <div><h3>Ochiq muloqot</h3><p>Ota-onalar bolasining kuni va rivoji haqida muntazam xabar oladi.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="guruhlar">
+  <div class="wrap">
+    <span class="kicker">Guruhlar</span>
+    <h2 class="title">Har bir yoshga o'z dasturi</h2>
+    <div class="groups">
+      <article class="grp t-yellow"><div class="num">2–3<small>yosh</small></div><h3>Kichkintoylar</h3><p>Bog'chaga moslashish, nutq rivoji, sensor o'yinlar va birinchi ijodiy mashg'ulotlar.</p></article>
+      <article class="grp t-green"><div class="num">3–4<small>yosh</small></div><h3>Quvnoqlar</h3><p>Rasm chizish, qo'shiq, oddiy hisob va o'z-o'ziga xizmat ko'nikmalari.</p></article>
+      <article class="grp t-blue"><div class="num">4–5<small>yosh</small></div><h3>Izlanuvchilar</h3><p>Harflar bilan tanishish, tabiat kuzatuvlari, jamoaviy o'yinlar va ijodkorlik.</p></article>
+      <article class="grp t-violet"><div class="num">5–6<small>yosh</small></div><h3>Maktabga tayyorlov</h3><p>O'qish va yozishga tayyorgarlik, mantiqiy fikrlash, diqqat va mustaqillik.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="kun">
+  <div class="wrap tl">
+    <div>
+      <span class="kicker">Kun tartibi</span>
+      <h2 class="title">Bir kun bog'chada</h2>
+      <p class="lead">O'yin, mashg'ulot, ovqat va dam olish muvozanatda. Jadval namunaviy, aniq vaqtlar guruhga qarab farq qiladi.</p>
+      <div class="why">
+        <span><i style="background:var(--d-red)"></i>Kichik guruhlar</span>
+        <span><i style="background:var(--d-orange)"></i>Mehribon tarbiyachilar</span>
+        <span><i style="background:var(--d-green)"></i>Toza xonalar</span>
+        <span><i style="background:var(--d-violet)"></i>Maktabga tayyorlov</span>
+      </div>
+    </div>
+    <div>
+      <ol class="line">
+        <li><i style="background:var(--d-red)"></i><time>08:00</time><span>Bolalarni qabul qilish, erkin o'yin</span></li>
+        <li><i style="background:var(--d-orange)"></i><time>09:00</time><span>Nonushta</span></li>
+        <li><i style="background:var(--d-yellow)"></i><time>09:30</time><span>Mashg'ulotlar: nutq, hisob, ijod</span></li>
+        <li><i style="background:var(--d-green)"></i><time>11:00</time><span>Sayr va toza havoda o'yinlar</span></li>
+        <li><i style="background:var(--d-blue)"></i><time>12:30</time><span>Tushlik</span></li>
+        <li><i style="background:var(--d-violet)"></i><time>13:30</time><span>Kunduzgi uyqu</span></li>
+        <li><i style="background:var(--d-red)"></i><time>15:30</time><span>Yengil tamaddi va ijodiy soat</span></li>
+        <li><i style="background:var(--d-orange)"></i><time>17:00</time><span>Ota-onalar kelishi, uyga qaytish</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="aloqa">
+  <div class="wrap">
+    <div class="panel">
+      <div>
+        <span class="kicker">Aloqa</span>
+        <h2>Bolangiz uchun joy band qiling</h2>
+        <div class="info">
+          <div><b>Manzil</b><span>Manzilni shu yerga kiriting</span></div>
+          <div><b>Telefon</b><span>+998 XX XXX XX XX</span></div>
+          <div><b>Ish vaqti</b><span>Dushanba–Juma, 08:00–18:00</span></div>
+          <div><b>Telegram</b><span>@kamalak_kozmunchoq</span></div>
+        </div>
+      </div>
+      <form id="form" novalidate>
+        <h3>Qabulga yozilish</h3>
+        <label for="parent">Ota-ona ismi</label>
+        <input id="parent" type="text" autocomplete="name" placeholder="Ismingiz">
+        <label for="phone">Telefon raqami</label>
+        <input id="phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67">
+        <label for="age">Bola yoshi</label>
+        <select id="age"><option>2–3 yosh</option><option>3–4 yosh</option><option>4–5 yosh</option><option>5–6 yosh</option></select>
+        <button class="btn" type="submit" style="width:100%;justify-content:center">Arizani tayyorlash</button>
+        <p class="msg" id="msg" role="status" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Kamalak Ko'zmunchoq</span><span>Xususiy maktabgacha ta'lim tashkiloti</span></div>
+</footer>
+
+<script>
+(function(){
+  // munchoqlardan kamalak yoyi
+  var svg=document.getElementById('arc'),ns='http://www.w3.org/2000/svg';
+  var cols=['--d-red','--d-orange','--d-yellow','--d-green','--d-blue','--d-violet'];
+  var cx=200,cy=215,idx=0;
+  function mk(t,a){var e=document.createElementNS(ns,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+  cols.forEach(function(c,i){
+    var r=190-i*27,n=Math.round(r/10);
+    for(var k=0;k<=n;k++){
+      var a=Math.PI*(1-k/n),x=cx+r*Math.cos(a),y=cy-r*Math.sin(a);
+      var g=mk('g',{'class':'bead'});
+      g.style.animationDelay=(-(idx++)*0.13).toFixed(2)+'s';
+      g.appendChild(mk('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:'10.5',fill:'var('+c+')'}));
+      g.appendChild(mk('circle',{cx:(x-3.3).toFixed(1),cy:(y-3.3).toFixed(1),r:'2.8',fill:'#fff',opacity:'.55'}));
+      svg.appendChild(g);
+    }
+  });
+  // arizani tayyorlash (yuborilmaydi)
+  var f=document.getElementById('form'),m=document.getElementById('msg');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('parent').value.trim(),ph=document.getElementById('phone').value.trim();
+    m.hidden=false;
+    if(!name||!ph){m.style.color='var(--d-red)';m.textContent="Ismingiz va telefon raqamingizni kiriting.";return;}
+    m.style.color='var(--d-green)';
+    m.textContent="Rahmat, "+name+"! Ariza yuborilmaydi, iltimos, chap tomondagi telefon raqami orqali biz bilan bog'laning.";
+  });
+})();
+</script>
+
+</body></html>
